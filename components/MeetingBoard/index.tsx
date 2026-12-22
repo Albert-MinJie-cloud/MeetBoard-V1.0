@@ -23,7 +23,7 @@ const Index = ({ onEditConfig }: IndexProps) => {
   const [meetingList, setMeetingList] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // 会议室名称
+  // 日程室名称
   const [meetRoomName, setMeetRoomName] = useState("");
 
   // 定时器Ref（防止内存泄漏）
@@ -35,7 +35,7 @@ const Index = ({ onEditConfig }: IndexProps) => {
     // 首次加载在 useEffect 中已经设置了 loading(true)，这里不需要重复设置
     // setLoading(true);
     try {
-      // 1. 查询会议室名称
+      // 1. 查询日程室名称
       const roomNameRes = await getMeetingRoomName();
       const roomName = roomNameRes?.items?.[0]?.name;
       setMeetRoomName(roomName);
@@ -47,7 +47,7 @@ const Index = ({ onEditConfig }: IndexProps) => {
       endDate.setHours(23, 59, 59);
       const endTime = toFeishuDateTime(endDate);
 
-      // 1. 查询会议室状态
+      // 1. 查询日程室状态
       const roomRes = await getFreeBusyMeetingRoom(startTime, endTime);
 
       const roomIds = (await getStorage(STORAGE_KEYS.ROOM_ID)) || "";
@@ -64,13 +64,13 @@ const Index = ({ onEditConfig }: IndexProps) => {
         (item: any) => item?.status === "进行中" || item?.status === "未开始",
       );
 
-      // 2. 无会议：直接清空数据
+      // 2. 无日程：直接清空数据
       if (validMeetingData?.length === 0) {
         setMeetingList([]);
         setLoading(false);
         return;
       }
-      // 3. 有会议：调用第三个接口查询详情
+      // 3. 有日程：调用第三个接口查询详情
       const eventUids = validMeetingData?.map((item: any) => ({
         uid: item.uid,
         original_time: item.original_time,
@@ -90,7 +90,7 @@ const Index = ({ onEditConfig }: IndexProps) => {
       console.error("数据加载失败", error);
       Toast.show({
         type: "error",
-        text1: "会议数据加载失败",
+        text1: "日程数据加载失败",
         text2: "请检查网络或配置后重试",
         position: "bottom",
       });

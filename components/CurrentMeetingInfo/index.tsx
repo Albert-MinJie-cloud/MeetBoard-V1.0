@@ -33,7 +33,7 @@ const MeetingInfo = ({
   isMeetingActive,
   customStyles = {},
 }: MeetingInfoProps) => {
-  // 解构会议信息，添加默认值避免空值报错
+  // 解构日程信息，添加默认值避免空值报错
 
   const {
     start_time = "",
@@ -65,7 +65,7 @@ const MeetingInfo = ({
 
   return (
     <View style={[styles.meetingInfoContainer, customStyles.container]}>
-      {/* 会议时间行 */}
+      {/* 日程时间行 */}
       <View style={[styles.infoRow, customStyles.row]}>
         <View style={[styles.infoLabel, customStyles.label]}>
           <View style={styles.icon}>
@@ -77,7 +77,7 @@ const MeetingInfo = ({
           {renderTime()}
         </Text>
       </View>
-      {/* 会议主题行 */}
+      {/* 日程主题行 */}
       <View style={[styles.infoRow, customStyles.row]}>
         <View style={[styles.infoLabel, customStyles.label]}>
           <View style={styles.icon}>

@@ -121,8 +121,8 @@ export const getTenantToken = async () => {
 };
 
 /**
- * 2. 空闲会议室查询（GET + Query参数）
- * @param roomIds 会议室ID列表（数组，如 ['room123']）
+ * 2. 空闲日程室查询（GET + Query参数）
+ * @param roomIds 日程室ID列表（数组，如 ['room123']）
  * @param startDate 开始时间（格式：YYYY-MM-DD HH:mm:ss）
  * @param endDate 结束时间（格式：YYYY-MM-DD HH:mm:ss）
  */
@@ -150,7 +150,7 @@ export const getFreeBusyMeetingRoom = async (
       return res?.data?.data;
     } else {
       throw new Error(
-        `空闲会议室查询失败：${res?.data?.msg}（code:${res?.data?.code}）`,
+        `空闲日程室查询失败：${res?.data?.msg}（code:${res?.data?.code}）`,
       );
     }
   } catch (e) {
@@ -159,8 +159,8 @@ export const getFreeBusyMeetingRoom = async (
 };
 
 /**
- * 3. 会议室日程主题查询（POST + Body）
- * @param roomIds 会议室ID列表
+ * 3. 日程室日程主题查询（POST + Body）
+ * @param roomIds 日程室ID列表
  * @param startDate 开始时间
  * @param endDate 结束时间
  */
@@ -184,7 +184,7 @@ export const getMeetingRoomSummary = async (
       return res?.data?.data;
     } else {
       throw new Error(
-        `会议室主题查询失败：${res?.data?.msg}（code:${res?.data?.code}）`,
+        `日程室主题查询失败：${res?.data?.msg}（code:${res?.data?.code}）`,
       );
     }
   } catch (e) {
@@ -193,8 +193,8 @@ export const getMeetingRoomSummary = async (
 };
 
 /**
- * 4. 会议室名称查询
- * @param roomIds 会议室ID列表
+ * 4. 日程室名称查询
+ * @param roomIds 日程室ID列表
  */
 export const getMeetingRoomName = async () => {
   try {
@@ -217,7 +217,7 @@ export const getMeetingRoomName = async () => {
       return res?.data?.data;
     } else {
       throw new Error(
-        `会议室主题查询失败：${res?.data?.msg}（code:${res?.data?.code}）`,
+        `日程室主题查询失败：${res?.data?.msg}（code:${res?.data?.code}）`,
       );
     }
   } catch (e) {

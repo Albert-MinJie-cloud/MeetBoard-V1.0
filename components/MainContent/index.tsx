@@ -17,7 +17,7 @@ const Index = ({ meetingList }: IndexProps) => {
 
   return (
     <View style={styles.content}>
-      {/* 左侧当前会议 */}
+      {/* 左侧当前日程 */}
       <View style={styles.currentMeetingContainer}>
         <MeetingStatus isMeetingActive={isMeetingActive} />
 
@@ -27,7 +27,7 @@ const Index = ({ meetingList }: IndexProps) => {
         />
       </View>
 
-      {/* 右侧下一场会议 */}
+      {/* 右侧下一场日程 */}
       <View style={styles.nextMeetingContainer}>
         <NextMeetingInfo nextMeetings={nextMeetings} />
       </View>

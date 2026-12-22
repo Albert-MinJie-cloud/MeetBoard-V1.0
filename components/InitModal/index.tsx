@@ -63,11 +63,11 @@ export default function Index({
       <View style={styles.modalOverlay}>
         <View style={styles.modalContent}>
           <Text style={styles.modalTitle}>
-            {showCancel ? "编辑" : "初始化"}会议室配置
+            {showCancel ? "编辑" : "初始化"}日程室配置
           </Text>
           <View style={styles.inputContainer}>
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>会议室ID</Text>
+              <Text style={styles.label}>日程室ID</Text>
               <TextInput
                 style={styles.input}
                 placeholder="请输入 room_id"

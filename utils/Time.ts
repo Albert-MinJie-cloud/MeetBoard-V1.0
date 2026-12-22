@@ -12,11 +12,11 @@ export function compareNowWithISO(isoTime: string): number {
   return 0;
 }
 
-// ------------------- 业务专用：判断会议状态（你的项目必用） -------------------
+// ------------------- 业务专用：判断日程状态（你的项目必用） -------------------
 /**
- * 判断会议是 未开始 / 进行中 / 已结束
- * @param startTime 会议开始时间(ISO)
- * @param endTime 会议结束时间(ISO)
+ * 判断日程是 未开始 / 进行中 / 已结束
+ * @param startTime 日程开始时间(ISO)
+ * @param endTime 日程结束时间(ISO)
  */
 export function getMeetingStatus(startTime: string, endTime: string) {
   const now = new Date();

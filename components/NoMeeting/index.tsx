@@ -12,7 +12,7 @@ const Index = () => {
         size={24}
         color="black"
       />
-      <Text style={styles.meetingText}>无后续会议</Text>
+      <Text style={styles.meetingText}>无后续日程</Text>
     </View>
   );
 };

@@ -2,9 +2,9 @@
 
 ## 📋 项目概述
 
-**MeetBoard V1.0** 是一个基于 React Native + Expo 开发的会议室智能看板应用。专为会议室投屏设备设计（横屏展示），通过集成飞书（Feishu）开放平台 API，实时显示会议室当前和后续会议信息。
+**MeetBoard V1.0** 是一个基于 React Native + Expo 开发的日程室智能看板应用。专为日程室投屏设备设计（横屏展示），通过集成飞书（Feishu）开放平台 API，实时显示日程室当前和后续日程信息。
 
-**核心用途**: 会议室门口/走廊投屏设备，让与会者快速了解会议室状态和时间
+**核心用途**: 日程室门口/走廊投屏设备，让与会者快速了解日程室状态和时间
 
 **支持平台**:
 
@@ -77,7 +77,7 @@ MeetBoard-V1.0/
 ├── components/                       # UI组件库
 │   ├── Header/
 │   │   └── index.tsx                 # 顶部头部
-│   │       ├── 会议室名称
+│   │       ├── 日程室名称
 │   │       ├── 当前日期和星期
 │   │       └── 当前时间（实时更新）
 │   │
@@ -90,17 +90,17 @@ MeetBoard-V1.0/
 │   │
 │   ├── MainContent/
 │   │   └── index.tsx                 # 内容布局（左右分屏）
-│   │       ├── 左侧：当前会议卡片
-│   │       └── 右侧：后续会议列表
+│   │       ├── 左侧：当前日程卡片
+│   │       └── 右侧：后续日程列表
 │   │
 │   ├── CurrentMeetingInfo/
-│   │   └── index.tsx                 # 当前会议卡片
-│   │       ├── 会议时间
-│   │       ├── 会议主题
+│   │   └── index.tsx                 # 当前日程卡片
+│   │       ├── 日程时间
+│   │       ├── 日程主题
 │   │       └── 预约人信息
 │   │
 │   ├── NextMeetingInfo/
-│   │   └── index.tsx                 # 后续会议列表（FlatList）
+│   │   └── index.tsx                 # 后续日程列表（FlatList）
 │   │       ├── 可滚动列表
 │   │       ├── 列表项样式
 │   │       └── 空态处理
@@ -113,7 +113,7 @@ MeetBoard-V1.0/
 │   │
 │   ├── NoMeeting/
 │   │   └── index.tsx                 # 空态提示
-│   │       ├── 无会议
+│   │       ├── 无日程
 │   │       └── 数据异常
 │   │
 │   ├── InitModal/
@@ -135,8 +135,8 @@ MeetBoard-V1.0/
 │   ├── ApiService.ts                 # 飞书API接口层
 │   │   ├── getTenantToken()          # 获取Access Token
 │   │   ├── getFreeBusyMeetingRoom()  # 查询忙闲时间段
-│   │   ├── getMeetingRoomSummary()   # 查询会议详情
-│   │   └── getMeetingRoomName()      # 查询会议室名称
+│   │   ├── getMeetingRoomSummary()   # 查询日程详情
+│   │   └── getMeetingRoomName()      # 查询日程室名称
 │   │
 │   ├── StorageService.ts             # 本地存储封装
 │   │   ├── getStorage()              # 读取
@@ -146,7 +146,7 @@ MeetBoard-V1.0/
 │   │
 │   └── Time.ts                       # 时间工具
 │       ├── getHourMinute()           # 格式化时间
-│       ├── getMeetingStatus()        # 判断会议状态
+│       ├── getMeetingStatus()        # 判断日程状态
 │       ├── toFeishuDateTime()        # 转换为飞书格式
 │       └── 其他时间处理函数
 │
@@ -224,9 +224,9 @@ MeetingBoard.fetchData() 启动
               ↓
     数据合并和状态更新
          ↓
-    ├─ 无会议 → meetRoomDataStatus = "empty"
+    ├─ 无日程 → meetRoomDataStatus = "empty"
     ├─ 异常 → meetRoomDataStatus = "error"
-    └─ 有会议 → meetRoomDataStatus = "haveMeeting"
+    └─ 有日程 → meetRoomDataStatus = "haveMeeting"
          ↓
     组件渲染
          ↓
@@ -297,18 +297,18 @@ sequenceDiagram
         ApiService->>Feishu: 3️⃣ getMeetingRoomSummary()
     end
 
-    Feishu-->>ApiService: 返回会议室名称
+    Feishu-->>ApiService: 返回日程室名称
     Feishu-->>ApiService: 返回忙闲数据
-    Feishu-->>ApiService: 返回会议详情
+    Feishu-->>ApiService: 返回日程详情
 
     ApiService->>ApiService: 合并数据
     ApiService->>ApiService: 更新状态
 
-    alt 无会议
+    alt 无日程
         ApiService->>ApiService: meetRoomDataStatus="empty"
     else 异常
         ApiService->>ApiService: meetRoomDataStatus="error"
-    else 有会议
+    else 有日程
         ApiService->>ApiService: meetRoomDataStatus="haveMeeting"
     end
 
@@ -316,7 +316,7 @@ sequenceDiagram
     MeetingBoard->>MeetingBoard: setMeetingList(data)
     MeetingBoard->>MeetingBoard: setLoading(false)
     MeetingBoard->>UI: 组件重新渲染
-    UI-->>UI: 显示会议信息
+    UI-->>UI: 显示日程信息
 
     MeetingBoard->>Timer: 60秒后执行
     Timer-->>MeetingBoard: 触发下一轮fetchData()
@@ -343,7 +343,7 @@ Content-Type: application/json
 }
 ```
 
-#### 2. 查询会议室忙闲
+#### 2. 查询日程室忙闲
 
 ```http
 GET /meeting_room/freebusy/batch_get?room_ids=xxx&time_min=xxx&time_max=xxx
@@ -367,7 +367,7 @@ Authorization: Bearer {token}
 }
 ```
 
-#### 3. 查询会议详情（主题/组织者）
+#### 3. 查询日程详情（主题/组织者）
 
 ```http
 POST /meeting_room/summary/batch_get
@@ -395,7 +395,7 @@ Content-Type: application/json
 }
 ```
 
-#### 4. 查询会议室名称
+#### 4. 查询日程室名称
 
 ```http
 POST /vc/v1/rooms/mget
@@ -411,7 +411,7 @@ Content-Type: application/json
   "code": 0,
   "data": {
     "items": [
-      {"id": "room_id_1", "name": "会议室A"}
+      {"id": "room_id_1", "name": "日程室A"}
     ]
   }
 }
@@ -426,7 +426,7 @@ Content-Type: application/json
 ```typescript
 STORAGE_KEYS = {
   // 用户配置
-  ROOM_ID: "meeting_room_id", // 会议室ID
+  ROOM_ID: "meeting_room_id", // 日程室ID
   APP_ID: "meeting_app_id", // 飞书应用ID
   APP_SECRET: "meeting_app_secret", // 飞书应用密钥
 
@@ -453,8 +453,8 @@ STORAGE_KEYS = {
 | ---------- | ------ | --------- |
 | 主色（蓝） | 品牌蓝 | `#1677ff` |
 | 背景色     | 浅灰   | `#F5F7F9` |
-| 会议时间   | 蓝     | `#1677ff` |
-| 会议主题   | 深灰   | `#000`    |
+| 日程时间   | 蓝     | `#1677ff` |
+| 日程主题   | 深灰   | `#000`    |
 | 标签文本   | 中灰   | `#999`    |
 | 辅助文本   | 浅灰   | `#666`    |
 | 空闲状态   | 绿     | `#90C36B` |
@@ -466,7 +466,7 @@ STORAGE_KEYS = {
 | 用途     | 大小    | 权重 |
 | -------- | ------- | ---- |
 | 页面标题 | 28px    | 700  |
-| 会议主题 | 30px    | 700  |
+| 日程主题 | 30px    | 700  |
 | 子标题   | 24px    | 600  |
 | 普通文本 | 16px    | 400  |
 | 小文本   | 12-14px | 400  |
@@ -494,10 +494,10 @@ elevation: 4,                               // Android 阴影
 
 - Header: 固定 120px 高
 - 内容区: flex:1 分屏
-  - 左侧 (60%)：当前会议卡片
+  - 左侧 (60%)：当前日程卡片
     - MeetingStatus（状态指示器）
     - CurrentMeetingInfo（卡片）
-  - 右侧 (40%)：后续会议列表
+  - 右侧 (40%)：后续日程列表
     - NextMeetingInfo（可滚动）
 
 **响应式设计**:
@@ -511,7 +511,7 @@ elevation: 4,                               // Android 阴影
 
 ## 🎯 核心功能模块
 
-### 1. 会议室配置模块
+### 1. 日程室配置模块
 
 **文件**: `components/InitModal/index.tsx`
 
@@ -595,7 +595,7 @@ useEffect(() => {
 // 将时间戳转换为 "HH:mm" 格式
 getHourMinute(timestamp: string): string
 
-// 判断会议状态（"未开始" | "进行中" | "已结束"）
+// 判断日程状态（"未开始" | "进行中" | "已结束"）
 getMeetingStatus(startTime: string, endTime: string): string
 
 // 将Date转换为飞书API格式（"YYYY-MM-DD HH:mm:ss"）
@@ -764,7 +764,7 @@ A: 系统自动检查本地存储的过期时间，过期时重新请求新Token
 
 A: 错误通过Toast提示用户，Console打印详细日志便于调试。建议检查网络和API端点配置。
 
-### Q: 如何修改会议室配置？
+### Q: 如何修改日程室配置？
 
 A: 点击屏幕四个角落顺序（顺时针）触发调试面板，显示修改按钮。
 
@@ -777,7 +777,7 @@ A: 当前仅中文，所有文案硬编码。可通过i18n库扩展多语言支�
 ## 📝 版本历史
 
 - **v1.0.0** (2024): 初版发布
-  - 基础会议展示功能
+  - 基础日程展示功能
   - 飞书API集成
   - 隐藏调试面板
   - 跨平台支持

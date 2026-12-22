@@ -6,7 +6,7 @@ interface IndexProps {
 }
 
 const MeetingStatus = ({ isMeetingActive = true }: IndexProps) => {
-  const statusText = isMeetingActive ? "会议进行中" : "空闲";
+  const statusText = isMeetingActive ? "使用中" : "空闲";
 
   const dotOpacity = useState(new Animated.Value(1))[0];
 

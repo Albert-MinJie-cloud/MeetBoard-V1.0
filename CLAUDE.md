@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概述
 
-MeetBoard V1.0 是一个面向会议室投屏设备的横屏看板应用，基于 React Native + Expo 开发，集成飞书（Feishu）会议 API，展示会议室当前和下一场会议状态。
+MeetBoard V1.0 是一个面向日程室投屏设备的横屏看板应用，基于 React Native + Expo 开发，集成飞书（Feishu）日程 API，展示日程室当前和下一场日程状态。
 
 **目标平台**: Android 投屏设备（横屏，隐藏状态栏）| iOS | Web
 
@@ -366,7 +366,7 @@ await AsyncStorage.clear();  // 清除所有存储
 3. **数据分析**: 接入友盟或 Sentry
 4. **离线支持**: SQLite 本地数据库
 5. **推送通知**: FCM/APNs 集成
-6. **会议链接**: 点击加入会议直接跳转
+6. **日程链接**: 点击加入日程直接跳转
 
 ---
 

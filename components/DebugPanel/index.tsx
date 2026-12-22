@@ -108,7 +108,7 @@ export default function DebugPanel({ onEditConfig, children }: Props) {
           }}
           activeOpacity={0.7}
         >
-          <Text style={styles.text}>修改会议室信息</Text>
+          <Text style={styles.text}>修改日程室信息</Text>
         </TouchableOpacity>
       )}
     </View>

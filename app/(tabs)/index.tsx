@@ -63,7 +63,7 @@ const Index = () => {
     Toast.show({
       type: "success",
       text1: "配置保存成功",
-      text2: "会议室信息已更新",
+      text2: "日程室信息已更新",
     });
 
     setFormValues(values);

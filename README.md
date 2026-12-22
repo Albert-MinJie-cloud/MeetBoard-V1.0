@@ -1,10 +1,10 @@
 # MeetBoard V1.0
 
-一个基于 React Native 和 Expo 开发的会议管理应用。
+一个基于 React Native 和 Expo 开发的日程管理应用。
 
 ## 项目简介
 
-MeetBoard 是一款跨平台的会议管理工具，支持 iOS、Android 和 Web 平台。通过直观的界面帮助用户轻松管理和查看会议信息。
+MeetBoard 是一款跨平台的日程管理工具，支持 iOS、Android 和 Web 平台。通过直观的界面帮助用户轻松管理和查看日程信息。
 
 ## 技术栈
 
@@ -17,8 +17,8 @@ MeetBoard 是一款跨平台的会议管理工具，支持 iOS、Android 和 Web
 
 ## 功能特性
 
-- 会议列表展示
-- 会议详情查看
+- 日程列表展示
+- 日程详情查看
 - 底部导航栏
 - 响应式布局
 - 深色模式支持

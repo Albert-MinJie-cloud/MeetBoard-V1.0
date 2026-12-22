@@ -5,9 +5,9 @@ import { getHourMinute } from "@/utils/Time";
 import NoMeeting from "@/components/NoMeeting";
 
 /**
- * 会议信息展示组件
+ * 日程信息展示组件
  * @param {Object} props - 组件属性
- * @param {Object} props.nextMeetings - 会议信息对象（必须包含time/theme/booker字段）
+ * @param {Object} props.nextMeetings - 日程信息对象（必须包含time/theme/booker字段）
  */
 
 interface NextMeetingInfoProps {
@@ -27,7 +27,7 @@ const NextMeetingInfo = ({ nextMeetings }: NextMeetingInfoProps) => {
     <View style={styles.nextMeetingsContainer}>
       <View style={styles.nextMeetingTitleContainer}>
         <View style={styles.nextMeetingTitleIcon} />
-        <Text style={styles.nextMeetingTitle}>后续会议</Text>
+        <Text style={styles.nextMeetingTitle}>后续日程</Text>
       </View>
 
       <FlatList

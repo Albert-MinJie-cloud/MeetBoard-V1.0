@@ -72,7 +72,7 @@ const Index = ({ meetRoomName }: IndexProps) => {
   return (
     <View style={styles.header}>
       <Text style={styles.roomText}>
-        {meetRoomName ? meetRoomName : "当前会议室"}
+        {meetRoomName ? meetRoomName : "当前日程室"}
       </Text>
 
       <Text style={styles.currentTimeText}>{timeInfo.timeHM}</Text>
